@@ -432,6 +432,24 @@ html,body{height:100%;font-family:'Open Sans',sans-serif;background:var(--cream)
 .ps-strip span{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;}
 @media(max-width:720px){.sys-grid{grid-template-columns:1fr;}.ps-strip{grid-template-columns:1fr 1fr;}}
 
+/* ══ AI RESEARCH ══ */
+.rs-layout{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start;}
+.jur{display:flex;gap:6px;flex-wrap:wrap;}
+.jur label{font-size:12px;border:1px solid var(--border-s);border-radius:12px;padding:4px 11px;cursor:pointer;display:flex;gap:5px;align-items:center;}
+.jur input{accent-color:var(--burg);}
+.redact{background:var(--cream);border:1px dashed var(--border-s);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.55;color:var(--ts);margin-top:8px;white-space:pre-wrap;}
+.redact mark{background:var(--i-bg);color:var(--i-tx);padding:0 3px;border-radius:3px;}
+.auth{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--white);}
+.auth.ok{border-color:var(--s-tx);}
+.auth-cite{font-size:13px;font-weight:600;color:var(--tp);}
+.auth-hold{font-size:12px;color:var(--ts);margin-top:4px;line-height:1.5;}
+.auth-ver{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12px;}
+.auth-ver input{accent-color:var(--burg);width:15px;height:15px;}
+.sample-flag{font-size:10px;padding:2px 7px;border-radius:8px;background:var(--w-bg);color:var(--w-tx);margin-left:6px;font-weight:500;}
+.rs-hist{font-size:12px;padding:8px 0;border-bottom:1px solid var(--border);}
+.rs-hist:last-child{border-bottom:none;}
+@media(max-width:900px){.rs-layout{grid-template-columns:1fr;}}
+
 /* TOAST */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--slate);color:#fff;font-size:13px;padding:11px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .25s;z-index:500;max-width:calc(100vw - 32px);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
@@ -637,6 +655,7 @@ html,body{height:100%;font-family:'Open Sans',sans-serif;background:var(--cream)
     <button class="tab" data-tab="messages" onclick="showTab('messages',this)">⊠ &nbsp;Messages <span class="notif">2</span></button>
     <button class="tab court-tab" data-tab="court" onclick="showTab('court',this)"><span class="tdot"></span>&nbsp; Argument Day</button>
     <button class="tab" data-tab="contacts" onclick="showTab('contacts',this)">⊕ &nbsp;Contacts</button>
+    <button class="tab" data-tab="research" onclick="showTab('research',this)">✦ &nbsp;AI Research</button>
     <button class="tab" data-tab="integrations" onclick="showTab('integrations',this)">⇄ &nbsp;Integrations</button>
   </div>
 
@@ -982,6 +1001,43 @@ html,body{height:100%;font-family:'Open Sans',sans-serif;background:var(--cream)
           <div><div class="cq-lbl">U.S. Court of Appeals, 2d Cir.</div><div class="cq-val">40 Foley Square, New York, NY</div></div>
           <div><div class="cq-lbl">NYS E-Filing (NYSCEF)</div><div class="cq-val">iapps.courts.state.ny.us</div></div>
           <div><div class="cq-lbl">Kane PC IT Support</div><div class="cq-val">(914) 607-3313</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI RESEARCH -->
+    <div class="panel" id="panel-research">
+      <div class="rs-layout">
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="bill-head"><div><div class="card-title" style="margin:0">AI Research — OpenCase</div><div style="font-size:12px;color:var(--tm);margin-top:3px">AI legal research on U.S. case law, tied to the matter, with citations held until an attorney verifies them.</div></div><span class="badge b-draft">Demo · simulated</span></div>
+            <div class="form-row-2" style="margin-top:10px">
+              <div><label class="form-label" for="rs-matter">Matter</label><select class="form-select" id="rs-matter" onchange="rsPreview()"></select></div>
+              <div><span class="form-label">Courts</span><div class="jur" id="rs-jur"></div></div>
+            </div>
+            <div class="form-row"><label class="form-label" for="rs-q">Research question</label><textarea class="form-textarea" id="rs-q" oninput="rsPreview()" placeholder="e.g. Standard of review for valuation of a closely held business in equitable distribution"></textarea></div>
+            <div class="chk" style="font-size:12px"><label><input type="checkbox" id="rs-redact" checked onchange="rsPreview()"> Redact party and client names before sending (recommended)</label></div>
+            <div class="form-label" style="margin-top:12px">What leaves the firm</div>
+            <div class="redact" id="rs-preview">—</div>
+            <div class="submit-row" style="margin-top:12px">
+              <button class="btn-primary" onclick="runResearch()">✦ Run research (demo)</button>
+              <button class="btn-secondary" onclick="rsTimer()">⏱ Log research time</button>
+            </div>
+          </div>
+          <div class="card" id="rs-results"><div style="font-size:13px;color:var(--tm)">Results appear here. Every authority stays <b>unverified</b> until an attorney reads it and checks the box.</div></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title" style="margin-bottom:8px">How AI research is governed</div>
+            <ul class="sec-list">
+              <li><b>Verify every citation.</b> Courts have sanctioned lawyers for filing AI-invented cases. Nothing saves to the matter until each authority is checked.</li>
+              <li><b>Client confidences stay in.</b> Party and client names are redacted by default; you see exactly what is sent.</li>
+              <li><b>Vendor terms reviewed:</b> no training on firm data, retention limits and security confirmed before the account goes live.</li>
+              <li><b>Logged to the matter.</b> Questions and verified results are saved to the matter, and research time to the timer.</li>
+              <li>The AI is a research assistant. Legal judgment stays with the attorney.</li>
+            </ul>
+          </div>
+          <div class="card"><div class="card-title" style="margin-bottom:6px">Recent research</div><div id="rs-hist"></div></div>
         </div>
       </div>
     </div>
@@ -1437,6 +1493,7 @@ function showTab(id,el){
   el.classList.add('active');
   if(id==='docket')renderCal();
   if(id==='integrations')renderIntegrations();
+  if(id==='research')renderResearch();
   if(id==='dashboard')renderDashPs();
 }
 function goTab(id){showTab(id,document.querySelector('#tabs-atty .tab[data-tab="'+id+'"]'));window.scrollTo(0,0);}
@@ -1590,7 +1647,8 @@ function renderMdActions(){
       :'<button class="mini-btn pri" onclick="startTimer(\''+m.id+'\')">▶ '+(t?'Resume timer · '+fmtClock(tElapsed(t)):'Start timer')+'</button>')
     +'<button class="mini-btn" onclick="mdTab(\'events\')">+ Docket event</button>'
     +'<button class="mini-btn" onclick="mdTab(\'inquiry\')">$ Inquiry</button>'
-    +'<button class="mini-btn" onclick="closeMatter();openPayLink();$(\'pl-matter\').value=\''+m.id+'\'">↗ Payment link</button>';
+    +'<button class="mini-btn" onclick="closeMatter();openPayLink();$(\'pl-matter\').value=\''+m.id+'\'">↗ Payment link</button>'
+    +'<button class="mini-btn" onclick="researchMatter(\''+m.id+'\')">✦ Research</button>';
 }
 function closeMatter(){$('md-overlay').classList.remove('open');document.body.style.overflow='';MD.id=null;}
 function mdTab(tab){
@@ -1906,6 +1964,68 @@ function renderDashPs(){
     +'<div class="ps-strip"><div><b>'+MATTERS.length+'</b><span>Matters linked</span></div><div><b>'+dl+'</b><span>Deadlines synced</span></div>'
     +'<div><b style="color:'+(pendingTime()?'var(--burg)':'var(--tp)')+'">'+pendingTime()+'</b><span>Time entries to push</span></div><div><b>'+INVOICES.length+'</b><span>Invoices reconciled</span></div></div>';
 }
+
+/* ── AI research (OpenCase) ──
+   DEMO ONLY: simulated results with clearly fictional sample authorities; no
+   network calls. Production: requests go through a server-side opencase-proxy
+   (Secure API Integration standard) — or the firm's OpenCase account is opened
+   alongside — with redaction applied before anything leaves the firm. */
+var RS_JUR=['App. Div. 1st','App. Div. 2d','NY Ct. of Appeals','2d Cir.','CT Appellate'];
+var RS={hist:[],last:null};
+function partyNames(m){
+  var out=[],add=function(n,tag){n=(n||'').trim();if(n.length>2)out.push([n,tag]);};
+  m.name.replace(/^Matter of /,'').split(/ v\. /).forEach(function(n,i){add(n,i===0?'[Party A]':'[Party B]');});
+  var c=(m.client||'').replace(/\s*\(\d+\)$/,'').trim();add(c,'[Client]');
+  var bare=c.replace(/,?\s*(PLLC|LLC|LLP|Inc\.?|Corp\.?|P\.C\.)$/,'').trim();if(bare!==c)add(bare,'[Client]');
+  if(/,/.test(c)&&!/(LLC|PLLC|LLP|Inc|Corp|P\.C\.)/.test(c)){var lf=c.split(',');add(lf[1].trim()+' '+lf[0].trim(),'[Client]');add(lf[0],'[Client]');}
+  return out.sort(function(a,b){return b[0].length-a[0].length;});
+}
+function rsRedacted(){
+  var m=matter($('rs-matter').value),q=$('rs-q').value.trim(),on=$('rs-redact').checked;
+  var ctx=m?('Posture: '+m.areaLbl+'. Court: '+m.venue.replace(/\.$/,'')+'. '):'';
+  var txt=ctx+(q||'[your question]');
+  if(m&&on){partyNames(m).forEach(function(p){txt=txt.split(p[0]).join(p[1]);});}
+  return {txt:txt,on:on};
+}
+function rsPreview(){
+  var r=rsRedacted();
+  $('rs-preview').innerHTML=esc(r.txt).replace(/\[(Party A|Party B|Client)\]/g,'<mark>[$1]</mark>')+(r.on?'':'\n\n⚠ Redaction is off — client names will be sent.');
+}
+function rsJur(){return [].slice.call(document.querySelectorAll('#rs-jur input:checked')).map(function(i){return i.value;});}
+function runResearch(){
+  var m=matter($('rs-matter').value),q=$('rs-q').value.trim();
+  if(!m||!q){toast('Pick a matter and enter a research question.');return;}
+  var jur=rsJur();if(!jur.length){toast('Choose at least one court.');return;}
+  RS.last={m:m.id,q:q,jur:jur,at:Date.now(),auth:[
+    {cite:'Sample v. Example, ___ A.D.3d ___ ('+jur[0]+' 20__)',hold:'Illustrative placeholder showing where a holding summary would appear, with a pin cite to the relevant page.',ok:false},
+    {cite:'Matter of Placeholder, ___ N.Y.3d ___ (20__)',hold:'Illustrative placeholder for controlling authority on the standard of review.',ok:false},
+    {cite:'Demo Holdings LLC v. Test Corp., ___ F.4th ___ (2d Cir. 20__)',hold:'Illustrative placeholder for persuasive federal authority.',ok:false}]};
+  RS.hist.unshift({m:m.id,q:q,at:Date.now(),saved:false});RS.hist=RS.hist.slice(0,6);
+  renderResearch();toast('Research returned 3 authorities — verify each before saving.');
+}
+function rsVerify(i,el){RS.last.auth[i].ok=el.checked;renderResearch();}
+function rsSave(){
+  var r=RS.last;if(!r)return;
+  if(r.auth.some(function(a){return !a.ok;})){toast('Verify every authority before saving to the matter.');return;}
+  (NOTES[r.m]=NOTES[r.m]||[]).unshift({at:new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(',',' ·'),by:ME,t:'AI research (OpenCase, verified): '+r.q+'\n'+r.auth.map(function(a){return '• '+a.cite;}).join('\n')});
+  RS.hist[0].saved=true;renderResearch();toast('Saved to '+matter(r.m).short+' notes.');
+}
+function rsTimer(){var m=$('rs-matter').value;if(!m){toast('Pick a matter first.');return;}startTimer(m,'Legal research — '+($('rs-q').value.trim()||'AI-assisted'));}
+function renderResearch(){
+  if(!$('rs-matter').options.length){$('rs-matter').innerHTML=matterOptions('214-031');
+    $('rs-jur').innerHTML=RS_JUR.map(function(j){return '<label><input type="checkbox" value="'+esc(j)+'"'+(j==='App. Div. 2d'?' checked':'')+'>'+esc(j)+'</label>';}).join('');}
+  rsPreview();
+  var r=RS.last;
+  if(r){var done=r.auth.filter(function(a){return a.ok;}).length;
+    $('rs-results').innerHTML='<div class="bill-head"><div><div class="card-title" style="margin:0">Results — '+esc(matter(r.m).short)+'</div><div style="font-size:11px;color:var(--tm);margin-top:3px">'+esc(r.jur.join(' · '))+' · '+done+' of '+r.auth.length+' verified</div></div>'
+      +'<button class="btn-primary" style="padding:8px 14px;font-size:12px'+(done<r.auth.length?';opacity:.5':'')+'" onclick="rsSave()">Save to matter</button></div>'
+      +'<div class="guard op" style="margin:10px 0 12px">Demo results are <b>fictional placeholders</b>, not real authority. In production these come from OpenCase and still require attorney verification.</div>'
+      +r.auth.map(function(a,i){return '<div class="auth'+(a.ok?' ok':'')+'"><div class="auth-cite">'+esc(a.cite)+'<span class="sample-flag">Sample</span></div><div class="auth-hold">'+esc(a.hold)+'</div>'
+        +'<label class="auth-ver"><input type="checkbox" '+(a.ok?'checked':'')+' onchange="rsVerify('+i+',this)"> I have read this authority and confirmed it is real, good law, and says what is summarized</label></div>';}).join('');
+  }
+  $('rs-hist').innerHTML=RS.hist.length?RS.hist.map(function(h){return '<div class="rs-hist"><b>'+esc(matter(h.m).short)+'</b> — '+esc(h.q.length>70?h.q.slice(0,70)+'…':h.q)+'<div class="feed-time">'+new Date(h.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(h.saved?' · saved to matter':' · not saved')+'</div></div>';}).join(''):'<div style="font-size:12px;color:var(--tm)">No research yet.</div>';
+}
+function researchMatter(id){closeMatter();goTab('research');$('rs-matter').value=id;rsPreview();}
 
 /* ── time entry ── */
 function setSelectByValue(id,val){var el=$(id);for(var i=0;i<el.options.length;i++)if(el.options[i].value===val){el.selectedIndex=i;return;}}
